@@ -1,0 +1,14 @@
+# Copyright (C) 2026 MOSERLX Team
+# This file is distributed under the GPL-2.0-or-later.
+# Regenerate before each release:
+# wp i18n make-pot plugin plugin/languages/moserlx-popup.pot --domain=moserlx-popup --exclude=includes/update
+msgid ""
+msgstr ""
+"Project-Id-Version: Popup by MOSERLX 1.0.0\n"
+"Report-Msgid-Bugs-To: https://moserlx.com\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: moserlx-popup\n"

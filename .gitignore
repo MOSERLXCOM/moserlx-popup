@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build artifacts (future-proofing)
+node_modules/
+vendor/
+
+# Exception: bundled PUC dependencies are not Composer-managed
+!includes/update/vendor/
