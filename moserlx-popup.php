@@ -3,7 +3,7 @@
  * Plugin Name: Popup by MOSERLX
  * Plugin URI:  https://moserlx.com
  * Description: Shows a simple popup on the frontend with a delay and a "don't show again for N days" cookie.
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      MOSERLX Team
  * Author URI:  https://moserlx.com
  * License:     GPL-2.0-or-later
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MLX_POP_VERSION', '1.0.0' );
+define( 'MLX_POP_VERSION', '1.1.0' );
 define( 'MLX_POP_PLUGIN_FILE', __FILE__ );
 define( 'MLX_POP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MLX_POP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -42,6 +42,7 @@ require_once MLX_POP_PLUGIN_DIR . 'includes/class-mlx-pop-options.php';
 require_once MLX_POP_PLUGIN_DIR . 'includes/class-mlx-pop-frontend.php';
 
 if ( is_admin() ) {
+	require_once MLX_POP_PLUGIN_DIR . 'includes/class-mlx-pop-cache.php';
 	require_once MLX_POP_PLUGIN_DIR . 'admin/class-mlx-pop-admin.php';
 }
 

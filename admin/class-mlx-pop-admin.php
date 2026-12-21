@@ -90,6 +90,35 @@ class MLX_POP_Admin {
 				. esc_html__( 'Settings saved.', 'moserlx-popup' )
 				. '</p></div>';
 		}
+
+		if ( ! isset( $_GET['mlx_pop_purged'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		$purged = sanitize_text_field( wp_unslash( $_GET['mlx_pop_purged'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 'none' === $purged ) {
+			echo '<div class="notice notice-warning is-dismissible"><p>'
+				. esc_html__( 'No supported cache plugin was found. If the site uses another cache (e.g. a CDN or the host\'s cache), clear it manually so visitors see the changes.', 'moserlx-popup' )
+				. '</p></div>';
+			return;
+		}
+
+		// Only show names we know — the query arg is user-editable.
+		$labels = MLX_POP_Cache::get_labels();
+		$names  = array();
+		foreach ( explode( ',', $purged ) as $key ) {
+			if ( isset( $labels[ $key ] ) ) {
+				$names[] = $labels[ $key ];
+			}
+		}
+
+		if ( $names ) {
+			echo '<div class="notice notice-info is-dismissible"><p>'
+				/* translators: %s: comma-separated list of cache plugin names. */
+				. esc_html( sprintf( __( 'Cache cleared: %s', 'moserlx-popup' ), implode( ', ', $names ) ) )
+				. '</p></div>';
+		}
 	}
 
 	/**
@@ -122,14 +151,24 @@ class MLX_POP_Admin {
 				? max( 200, min( 1200, absint( $_POST['mlx_pop_max_width'] ) ) )
 				: 560,
 			'hide_logged_in' => isset( $_POST['mlx_pop_hide_logged_in'] ),
+			'clear_cache'    => isset( $_POST['mlx_pop_clear_cache'] ),
 		);
 
 		MLX_POP_Options::update( $settings );
 
+		$args = array( 'mlx_pop_saved' => '1' );
+
+		// Purge on every save, even with no changes: pages cached before the plugin
+		// was enabled are stale too, and "Save" is the obvious way to fix that.
+		if ( $settings['clear_cache'] ) {
+			$purged = MLX_POP_Cache::purge_all();
+			// Report back which caches were cleared; 'none' = no supported cache plugin found.
+			$args['mlx_pop_purged'] = $purged ? implode( ',', $purged ) : 'none';
+		}
+
 		wp_safe_redirect(
 			add_query_arg(
-				'mlx_pop_saved',
-				'1',
+				$args,
 				admin_url( 'options-general.php?page=' . self::MENU_SLUG )
 			)
 		);

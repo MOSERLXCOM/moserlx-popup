@@ -80,6 +80,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</label>
 				</td>
 			</tr>
+
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Cache', 'moserlx-popup' ); ?></th>
+				<td>
+					<label>
+						<input type="checkbox" name="mlx_pop_clear_cache" value="1" <?php checked( ! empty( $options['clear_cache'] ) ); ?>>
+						<?php esc_html_e( 'Clear the site cache every time I save', 'moserlx-popup' ); ?>
+					</label>
+					<p class="description"><?php esc_html_e( 'Cached pages keep the old popup until the cache is cleared. Supports WP Super Cache, W3 Total Cache, WP Rocket, LiteSpeed, WP Fastest Cache, WP-Optimize, SiteGround, Breeze, Hummingbird, Cache Enabler and Nginx Helper.', 'moserlx-popup' ); ?></p>
+				</td>
+			</tr>
 		</table>
 
 		<?php submit_button(); ?>

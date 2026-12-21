@@ -30,6 +30,7 @@ class MLX_POP_Options {
 			'cookie_days'    => 7,
 			'max_width'      => 560,
 			'hide_logged_in' => false,
+			'clear_cache'    => true,
 		);
 	}
 
