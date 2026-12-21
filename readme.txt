@@ -4,7 +4,7 @@ Tags: popup, modal, announcement
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,10 @@ A lightweight popup plugin. Key features:
 * Automatic updates from GitHub Releases
 
 == Changelog ==
+
+= 1.1.1 - 2026-12-21 =
+* Changed: the popup no longer has a white background, padding or shadow — the content (e.g. a photo) fills the popup edge to edge.
+* Changed: the close button now has a soft white background and a thin black ring, so it stays visible on both light and dark photos.
 
 = 1.1.0 - 2026-12-21 =
 * New: "Clear the site cache every time I save" setting (on by default). Saving the popup settings clears the page cache of WP Super Cache, W3 Total Cache, WP Rocket, LiteSpeed, WP Fastest Cache, WP-Optimize, SiteGround, Breeze, Hummingbird, Cache Enabler or Nginx Helper, so visitors see the changes right away.

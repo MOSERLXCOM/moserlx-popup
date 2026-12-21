@@ -26,11 +26,9 @@
 	width: 100%;
 	max-height: calc(100vh - 32px);
 	overflow-y: auto;
-	background: #fff;
+	/* No background, padding or shadow: the content (usually an image) is the popup. */
 	color: #1d2327;
 	border-radius: 8px;
-	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
-	padding: 32px 28px 28px;
 	animation: mlx-pop-in 0.25s ease-out;
 }
 
@@ -43,30 +41,46 @@
 }
 
 .mlx-pop__content img {
+	display: block; /* Removes the inline-image gap under the photo. */
 	max-width: 100%;
 	height: auto;
 }
 
+/*
+ * Soft white fill + thin black ring: stays visible on both light and dark
+ * photos. Theme button styles are overridden explicitly.
+ */
 .mlx-pop__close {
 	position: absolute;
-	top: 8px;
-	right: 8px;
+	top: 10px;
+	right: 10px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	width: 36px;
 	height: 36px;
+	margin: 0;
 	padding: 0;
-	border: 0;
+	border: 1px solid #000;
 	border-radius: 50%;
-	background: transparent;
-	color: #50575e;
-	font-size: 28px;
+	background: rgba(255, 255, 255, 0.85);
+	box-shadow: none;
+	color: #000;
+	font-size: 24px;
 	line-height: 1;
 	cursor: pointer;
 }
 
 .mlx-pop__close:hover,
 .mlx-pop__close:focus-visible {
-	background: #f0f0f1;
-	color: #1d2327;
+	background: #fff;
+	color: #000;
+}
+
+.mlx-pop__close:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
 }
 
 body.mlx-pop-open {
