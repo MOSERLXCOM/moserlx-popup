@@ -4,7 +4,7 @@ Tags: popup, modal, announcement
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ A lightweight popup plugin. Key features:
 * Automatic updates from GitHub Releases
 
 == Changelog ==
+
+= 1.1.2 - 2026-12-21 =
+* New: plugin icon, shown on the Updates screen and in the plugin details popup.
 
 = 1.1.1 - 2026-12-21 =
 * Changed: the popup no longer has a white background, padding or shadow — the content (e.g. a photo) fills the popup edge to edge.
